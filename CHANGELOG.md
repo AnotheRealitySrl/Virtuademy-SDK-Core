@@ -1,5 +1,27 @@
 # Release notes
 
+## Unreleased
+
+Minor bump: additive API (ADR 0087 of the meta-repo, the tenant downtime notice); no member changes shape.
+
+### Added
+- **`TenantDowntime` and `TenantPublicConfig.Downtime`** (2026.7, minor): the optional `downtime` object of
+  `GET /manage/apps/tenant/config-public` (`Kind`, `Until` in UTC; the web page's `bypassHash` is not read). `Downtime` is
+  null in the normal state and when the Configuration API predates the field, so an older config reads as before.
+  `TenantDowntime.TryParseApiError(body, out downtime)` reads the body a tenant API answers `503` with
+  (`{ "code": "downtime", "kind", "until" }`); it is pure, with no logging and no event.
+- **`ApiResponseError.DowntimeDetected`** (static event) and **`ApiResponseError.NotifyDowntime(TenantDowntime)`**:
+  `ApiResponseError.Display`, which every response type calls for a non-2xx answer, raises the event for a `503` whose body has
+  `code == "downtime"`, after logging the error exactly as before; a handler that throws does not break the caller. The
+  application shows its maintenance notice from it. `NotifyDowntime` raises the same event for a downtime learned another way
+  (a Realtime WebSocket upgrade has no body: the app reads `config-public` again and notifies).
+- **`TenantConfigurationClient.ReloadPublicConfig()`**: reads `config-public` again and, when the read succeeds, replaces
+  `PublicConfig`; a failed read leaves it as it was.
+
+### Changed
+- `Virtuademy.SDK.Core.Client` now references `Virtuademy.SDK.TenantConfiguration.Wire` (which has no references of its own), for
+  the event's argument type.
+
 ## v0.4.0
 
 Platform 2026.7. For creators: `IAnalyticsApi.Send` with an answer (whether the platform stored the statement) and

@@ -148,6 +148,25 @@ namespace Virtuademy.SDK.TenantConfiguration
         /// </summary>
         public TenantPublicConfig PublicConfig { get { return publicConfig; } set { publicConfig = value; } }
 
+        /// <summary>
+        /// Reads <c>config-public</c> again and, when the answer is good, replaces <see cref="PublicConfig"/>
+        /// with it. The only call that is meant to be repeated while the application runs: a client that is
+        /// showing the downtime notice asks again whether the state is still on. A failed read leaves the
+        /// current value as it was.
+        /// </summary>
+        /// <returns>true when a new public config was read and stored.</returns>
+        public async Task<bool> ReloadPublicConfig()
+        {
+            ApiResponse<TenantPublicConfig> response = await GetTenantPublicConfig(apiConfig, serverTimeOffset);
+            if (!response.IsSuccess || response.Content == null)
+            {
+                return false;
+            }
+
+            PublicConfig = response.Content;
+            return true;
+        }
+
         public AppIdentification AppIdentification => apiConfig;
         #endregion
 
