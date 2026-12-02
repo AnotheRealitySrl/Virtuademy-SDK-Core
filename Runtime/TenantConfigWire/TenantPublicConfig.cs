@@ -26,6 +26,7 @@ namespace Virtuademy.SDK.TenantConfiguration
         [SerializeField] private string environment;
         [SerializeField] private string backofficeUrl;
         [SerializeField] private TenantPublicAppConfig app;
+        [SerializeField] private TenantDowntime downtime;
 
         /// <summary>
         /// Languages this tenant supports, in order of preference. First
@@ -69,6 +70,13 @@ namespace Virtuademy.SDK.TenantConfiguration
         /// object. The call is signed by the app itself, so this says nothing about any other app.
         /// </summary>
         public TenantPublicAppConfig App => app;
+
+        /// <summary>
+        /// The tenant-environment is in downtime (ADR 0087): a release window, a support intervention or an
+        /// unplanned stop is on, and the operator has said so. Null when there is none, the normal state, and when
+        /// the Configuration-API predates the field, so a config read from an older server is unaffected.
+        /// </summary>
+        public TenantDowntime Downtime => downtime;
     }
 
     /// <summary>

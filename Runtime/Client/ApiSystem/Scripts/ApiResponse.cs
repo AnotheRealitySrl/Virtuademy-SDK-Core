@@ -5,6 +5,7 @@ using System;
 
 using UnityEngine;
 
+using Virtuademy.SDK.TenantConfiguration;
 
 using SPACS.Utilities;
 
@@ -152,6 +153,36 @@ namespace Virtuademy.SDK.Http
         }
 
         /// <summary>
+        /// Raised when a tenant API answers <c>503</c> with the body <c>{ "code": "downtime", ... }</c> (ADR 0087): the
+        /// tenant-environment is in downtime and the API is locked for this caller. The application shows its
+        /// maintenance notice. Raised on the thread that built the response (the main thread for a Unity web
+        /// request), after the error has been logged as before; a handler that throws does not break the caller.
+        /// </summary>
+        public static event Action<TenantDowntime> DowntimeDetected;
+
+        /// <summary>
+        /// Raises <see cref="DowntimeDetected"/> for a downtime learned another way than from a response body: a
+        /// connection refused with no body (a WebSocket upgrade) followed by a fresh read of the public config
+        /// that carries the state.
+        /// </summary>
+        public static void NotifyDowntime(TenantDowntime downtime)
+        {
+            if (downtime == null)
+            {
+                return;
+            }
+
+            try
+            {
+                DowntimeDetected?.Invoke(downtime);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
+
+        /// <summary>
         /// Logs the error a failed response carries, whatever its body is.
         /// </summary>
         /// <remarks>
@@ -169,6 +200,16 @@ namespace Virtuademy.SDK.Http
                 return;
             }
 
+            LogError(statusCode, content);
+
+            if (statusCode == 503 && TenantDowntime.TryParseApiError(content, out TenantDowntime downtime))
+            {
+                NotifyDowntime(downtime);
+            }
+        }
+
+        private static void LogError(long statusCode, string content)
+        {
             ApiResponseError error = null;
             try
             {

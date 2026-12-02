@@ -2,7 +2,8 @@
     "name": "Virtuademy.SDK.Core.Client",
     "rootNamespace": "",
     "references": [
-        "GUID:d5647bb6580a4a92a6e0f29c3a9707fa"
+        "GUID:d5647bb6580a4a92a6e0f29c3a9707fa",
+        "GUID:e240650e248c4a9bb65f3df42140ae7f"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
