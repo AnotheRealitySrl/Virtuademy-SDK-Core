@@ -60,7 +60,7 @@ namespace Virtuademy.SDK.TenantConfiguration
         /// <summary>
         /// The tenant's Back Office address (<c>ctn_config.backofficeUrl</c>), an absolute http(s) URL the
         /// Configuration-API has already normalized. Null when the tenant has none, or when the
-        /// Configuration-API predates the field (2026.7.0): the editor then shows no Back Office button.
+        /// Configuration-API predates the field (2027.1.0): the editor then shows no Back Office button.
         /// </summary>
         public string BackofficeUrl => string.IsNullOrWhiteSpace(backofficeUrl) ? null : backofficeUrl.Trim();
 
@@ -92,7 +92,7 @@ namespace Virtuademy.SDK.TenantConfiguration
         /// <summary>
         /// The app's platform tag (<c>cap_platform</c>), as stored: which kind of client the credential was made for
         /// (<c>CreatorKit</c>, <c>WebGL</c>, <c>Mobile</c>, <c>VR</c>, <c>BO</c>...). A free string. Null when the column is
-        /// blank, or when the Configuration-API predates the field (2026.7.0).
+        /// blank, or when the Configuration-API predates the field (2027.1.0).
         /// </summary>
         public string Platform => string.IsNullOrWhiteSpace(platform) ? null : platform.Trim();
 

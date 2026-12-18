@@ -20,7 +20,7 @@ namespace Virtuademy.SDK.TenantConfiguration.Editor
     /// There is no "current login" any more, only the connection an operation names. An editor request or a command
     /// that names no connection uses the only usable connection of the computer, <see cref="DefaultKey"/>; with none, or
     /// two or more, there is none, and such a request is refused: it must name its connection. Nobody chooses a default
-    /// connection (that choice was dropped on 2026-10-27, before 2026.7.0 was released). It decides neither where a deploy
+    /// connection (that choice was dropped on 2026-10-27, before 2027.1.0 was released). It decides neither where a deploy
     /// goes, which names its own connections, nor play mode (the tenant switch writes <c>PlatformCredentials.asset</c> from
     /// the selected file).
     /// <para>

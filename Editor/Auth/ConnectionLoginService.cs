@@ -475,7 +475,7 @@ namespace Virtuademy.SDK.TenantConfiguration.Editor
 
             warnedPlatformUnknown = true;
             Debug.LogWarning("[ConnectionLoginService] The platform did not say which kind of app this key is for (a Configuration-API older than " +
-                             "2026.7.0), so the check that it is a CreatorKit app could not run.");
+                             "2027.1.0), so the check that it is a CreatorKit app could not run.");
         }
 
         /// <summary>

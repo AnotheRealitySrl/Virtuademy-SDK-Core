@@ -5,7 +5,7 @@
 Minor bump: additive API (ADR 0087 of the meta-repo, the tenant downtime notice); no member changes shape.
 
 ### Added
-- **`TenantDowntime` and `TenantPublicConfig.Downtime`** (2026.7, minor): the optional `downtime` object of
+- **`TenantDowntime` and `TenantPublicConfig.Downtime`** (2027.1, minor): the optional `downtime` object of
   `GET /manage/apps/tenant/config-public` (`Kind`, `Until` in UTC; the web page's `bypassHash` is not read). `Downtime` is
   null in the normal state and when the Configuration API predates the field, so an older config reads as before.
   `TenantDowntime.TryParseApiError(body, out downtime)` reads the body a tenant API answers `503` with
@@ -24,7 +24,7 @@ Minor bump: additive API (ADR 0087 of the meta-repo, the tenant downtime notice)
 
 ## v0.4.0
 
-Platform 2026.7. For creators: `IAnalyticsApi.Send` with an answer (whether the platform stored the statement) and
+Platform 2027.1. For creators: `IAnalyticsApi.Send` with an answer (whether the platform stored the statement) and
 constructors for the experience analytics DTOs, so a script builds and sends them itself. For the editor tools
 (ADR 0037): logins as named connections in one encrypted store per user, shared by the windows and the command
 line, the login without UI and the editor request pump, a token sent only to its own connection's hosts, the
@@ -32,17 +32,17 @@ platform of an app key checked by the tenant switch, and `VirtuademyWindowHeader
 Configure App, `TenantConfigurationClient.UpdateAppCustomConfig` and `BuildScriptBase` are gone, and
 `AppConfigurationSettings.BuildScript` is a `ScriptableObject` (details below).
 
-- **`IAnalyticsApi.Send(EAnalyticVerb, AnalyticDTO, AnalyticSentHandler)`** (2026.7, minor): sends and answers whether the
+- **`IAnalyticsApi.Send(EAnalyticVerb, AnalyticDTO, AnalyticSentHandler)`** (2027.1, minor): sends and answers whether the
   platform stored the statement (`AnalyticSentHandler(bool success, string error)`), without throwing, so a caller can
   queue and retry. The overload without it is unchanged.
-- **Experience DTO constructors** (2026.7, minor): `ExperienceStartDTO(key, context)`, `ExperienceJoinDTO(key, context)`,
+- **Experience DTO constructors** (2027.1, minor): `ExperienceStartDTO(key, context)`, `ExperienceJoinDTO(key, context)`,
   `ExperienceStepStartDTO(key, stepId, description)`, `ExperienceStepCompleteDTO(key, stepId, score, maxScore,
   passingScore, outcome, scoringType)`, `ExperienceCompleteDTO(key, score, maxScore, passingScore, outcome,
   scoringType)` with plain ints, and `ExperienceAnalyticDTO.SetKey`; each DTO keeps an explicit parameterless
   constructor (nodes, serializers).
 
 Minor bump: additive API, plus behaviour changes an external app will notice (listed under
-Changed). The editor login API changes shape (ADR 0037, platform 2026.7.0): the members that went are named
+Changed). The editor login API changes shape (ADR 0037, platform 2027.1.0): the members that went are named
 under Changed, and `Virtuademy.SDK.Core.Editor` is editor-only. **Breaking** for an app that used them: the
 members listed under Removed (Configure App, `TenantConfigurationClient.UpdateAppCustomConfig`, `BuildScriptBase`) and
 the type of `AppConfigurationSettings.BuildScript`; at 0.x a minor bump carries it.
@@ -118,7 +118,7 @@ the type of `AppConfigurationSettings.BuildScript`; at 0.x a minor bump carries 
   0, no limit).
 - `ApiResponseError.Display(long statusCode, string content)`.
 - `TenantPublicConfig.BackofficeUrl`: the tenant's Back Office address from `config-public` (`backofficeUrl`, platform
-  2026.7.0; null when the tenant has none or the Configuration-API predates the field), kept on the connection as
+  2027.1.0; null when the tenant has none or the Configuration-API predates the field), kept on the connection as
   `ConnectionRecord.BackofficeUrl` at every login and refresh. The Publish Environments window of
   `Virtuademy-SDK-Environments` opens it (meta-repo ADR 0038).
 - **`ConfigurationFileImport`: the import of the Back Office file, shared by both windows** (meta-repo ADR 0037, "Windows

@@ -154,7 +154,7 @@ namespace Virtuademy.SDK.TenantConfiguration.Editor
             string found = publicConfig.Content?.App?.Platform;
             if (found == null)
             {
-                Debug.LogWarning("[TenantSwitch] The platform did not say which kind of app the selected one is (a Configuration-API older than 2026.7.0), " +
+                Debug.LogWarning("[TenantSwitch] The platform did not say which kind of app the selected one is (a Configuration-API older than 2027.1.0), " +
                                  "so the check that it is made for this project could not run.");
                 return;
             }
